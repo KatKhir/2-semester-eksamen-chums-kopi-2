@@ -1,0 +1,374 @@
+/*************** Reset *********************/
+* {
+  margin: 0rem;
+  padding: 0rem;
+  box-sizing: border-box;
+}
+
+img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+:root {
+  --background-color: #571212;
+  --section-color: #6a1717;
+  --yellow-color: #fdbc28;
+  --yellowhover-color: #fde38a;
+  --headerfooter-color: #331a1a;
+  --tekst-color: white;
+  --blacktekst-color: #000000;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--tekst-color);
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.anton-regular {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.nunito-sans {
+  font-family: "Nunito Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 2;
+  font-style: normal;
+  font-variation-settings: "wdth" 100, "YTLC" 500;
+}
+
+h1 {
+  font-family: "Anton", sans-serif;
+  letter-spacing: 2%;
+  font-size: 2.3rem;
+  font-weight: 100;
+  opacity: 90%;
+}
+
+h2 {
+  font-family: "Nunito Sans", sans-serif;
+  letter-spacing: 2%;
+  font-size: 1.6rem;
+  opacity: 90%;
+}
+
+h3 {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 1.2rem;
+  padding-top: 10px;
+  font-weight: 900;
+}
+
+p {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 100;
+  font-size: 1rem;
+  opacity: 80%;
+}
+
+a {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 750;
+}
+
+.forside_button {
+  background-color: var(--yellow-color);
+  cursor: pointer;
+  border-radius: 7px;
+  text-align: center;
+  padding: 10px 0;
+  flex: 1;
+  margin: 10px;
+  text-decoration: none;
+  color: black;
+  font-size: 0.9rem;
+}
+
+.forside_button:hover {
+  background-color: var(--yellowhover-color);
+  transform: scale(1.05);
+}
+
+button {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 750;
+  border-radius: 7px;
+  transition: transform 0.3s ease;
+  font-size: 0.9rem;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.logo {
+  width: 170px;
+  margin-block: 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  margin-right: 20px;
+}
+
+.menu li:last-child {
+  margin-right: 0;
+}
+
+.menu a {
+  display: block;
+  padding: 10px;
+  color: var(--tekst-color);
+  text-decoration: none;
+  transition: color 0.3s;
+  text-align: end;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+  color: var(--yellow-color);
+}
+
+header {
+  background-color: var(--headerfooter-color);
+}
+
+.nav-link.active {
+  color: var(--yellow-color);
+  font-weight: 600;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.burger {
+  width: 30px;
+  height: 20px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.burger .line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--tekst-color);
+  margin-bottom: 5px;
+  transition: 0.2s linear;
+}
+.burger {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .menu {
+    display: none;
+  }
+  .burger {
+    display: block;
+  }
+
+  .burger.active .line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+    transition: 0.2s linear;
+  }
+
+  .burger.active .line:nth-child(2) {
+    opacity: 0;
+    transition: 0.15s linear;
+  }
+
+  .burger.active .line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+    transition: 0.2s linear;
+  }
+
+  nav.active .menu {
+    display: block;
+    background-color: var(--headerfooter-color);
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+  }
+
+  nav.active .menu li {
+    margin: 10px 20px;
+  }
+
+  nav.active .menu a {
+    font-size: 1.3rem;
+  }
+  .menu a {
+    color: var(--tekst-color);
+  }
+
+  .logo {
+    width: 120px;
+    margin-block: 0;
+  }
+}
+
+footer {
+  background-color: var(--headerfooter-color);
+  text-align: left;
+  padding: 30px;
+  margin-top: 40px;
+}
+
+footer h2 {
+  font-size: 35px;
+  font-weight: bolder;
+  margin: 20px auto;
+  font-family: "Anton", sans-serif;
+}
+
+footer h3 {
+  font-size: 16px;
+  max-width: 300px;
+  line-height: 1.7;
+  font-weight: lighter;
+}
+
+.sign-up {
+  padding: 25px 0;
+}
+
+.search-input {
+  min-width: 290px;
+  padding: 15px;
+  border: 1px;
+  border-radius: 7px;
+  font-family: "Nunito Sans", sans-serif;
+}
+
+.sign-up-button {
+  background-color: var(--yellow-color);
+  cursor: pointer;
+  text-align: center;
+  margin: 5px;
+  padding: 15px;
+  border-radius: 7px;
+  border: 1px;
+}
+
+.sign-up-button:hover {
+  background-color: var(--yellow-color);
+  transform: scale(1.05);
+}
+
+.kontakt p {
+  line-height: 1.8;
+  font-size: 0.9rem;
+}
+
+.kontakt a {
+  color: var(--tekst-color);
+  opacity: 80%;
+  text-decoration: underline;
+}
+
+.kontakt a:hover {
+  color: var(--yellow-color);
+}
+
+.rapport p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.rapport img {
+  max-width: 30px;
+  margin: 50px 0 5px 0;
+}
+
+@media (min-width: 768px) {
+  .search-input {
+    min-width: 490px;
+    font-size: 14px;
+  }
+
+  .sign-up-button {
+    padding: 13px 53px;
+    font-size: 14px;
+  }
+
+  .sign-up {
+    padding: 25px 0px;
+  }
+
+  .kontakt {
+    font-size: 15px;
+  }
+
+  .footer-nederst {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .rapport {
+    text-align: right;
+    font-size: 15px;
+  }
+
+  .rapport img {
+    max-width: 45px;
+    display: block;
+    margin: 0 0 10px auto;
+  }
+
+  .forside_button {
+    flex: none;
+    width: auto;
+    min-width: 250px;
+    font-size: 0.9rem;
+  }
+
+  button {
+    font-size: 0.9rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+}
